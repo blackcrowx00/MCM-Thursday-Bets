@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thursday Night Ledger</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app" class="page">
+    <div class="wrap">
+
+      <header class="header">
+        <div>
+          <div class="eyebrow">FIVE-MAN PARLAY LEAGUE</div>
+          <h1 class="title">THURSDAY<br />NIGHT LEDGER</h1>
+        </div>
+        <button id="commishBtn" class="commish-btn">View mode</button>
+      </header>
+
+      <div id="errorBanner" class="error-banner" hidden>
+        Last change didn't save — check your connection and try again.
+      </div>
+
+      <!-- Standings -->
+      <section class="panel">
+        <div class="panel-head-row">
+          <span class="panel-head">Season Standings</span>
+        </div>
+        <div id="standings"></div>
+      </section>
+
+      <!-- Week tabs -->
+      <div class="week-tabs-row">
+        <div id="weekTabs" class="week-tabs"></div>
+        <button id="addWeekBtn" class="add-week-btn" hidden>+ New week</button>
+      </div>
+
+      <!-- Matchup banner -->
+      <div id="matchupBanner" class="matchup-banner"></div>
+
+      <!-- Current week slips -->
+      <section class="panel">
+        <div class="panel-head-row">
+          <span id="weekPanelHead" class="panel-head">Picks</span>
+        </div>
+        <div id="slips"></div>
+      </section>
+
+      <p id="footnote" class="footnote">
+        Enter your leg for the week above. Your commissioner marks results after the game.
+      </p>
+    </div>
+  </div>
+
+  <!-- Password modal -->
+  <div id="pwModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal-title">Commissioner login</div>
+      <input id="pwInput" type="password" class="pw-input" placeholder="Password" autocomplete="off" />
+      <div id="pwError" class="pw-error" hidden>Wrong password.</div>
+      <div class="modal-actions">
+        <button id="pwCancel" class="modal-btn ghost">Cancel</button>
+        <button id="pwSubmit" class="modal-btn primary">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs (compat build — no bundler needed) -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
