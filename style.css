@@ -251,14 +251,33 @@ body {
   margin-bottom: 4px;
 }
 
+.slip-input-row {
+  display: flex;
+  gap: 6px;
+}
+
 .slip-input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   background: #0B1710;
   border: 1px solid #24352A;
   border-radius: 6px;
   color: #F3F1E7;
   padding: 7px 9px;
   font-size: 13px;
+  font-family: 'Inter', sans-serif;
+}
+
+.save-btn {
+  flex-shrink: 0;
+  background: #E8B923;
+  color: #0B1710;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
   font-family: 'Inter', sans-serif;
 }
 
