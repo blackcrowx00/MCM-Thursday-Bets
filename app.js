@@ -252,13 +252,29 @@ function renderSlips() {
     const nameDiv = document.createElement("div");
     nameDiv.className = "slip-name";
     nameDiv.textContent = f.name;
+
+    const inputRow = document.createElement("div");
+    inputRow.className = "slip-input-row";
+
     const input = document.createElement("input");
     input.className = "slip-input";
     input.placeholder = "Enter this week's leg…";
     input.value = pick.leg;
     input.onchange = (e) => updatePick(f.id, "leg", e.target.value);
+
+    const saveBtn = document.createElement("button");
+    saveBtn.className = "save-btn";
+    saveBtn.textContent = "Save";
+    saveBtn.onclick = () => {
+      updatePick(f.id, "leg", input.value);
+      saveBtn.textContent = "Saved ✓";
+      setTimeout(() => { saveBtn.textContent = "Save"; }, 1200);
+    };
+
+    inputRow.appendChild(input);
+    inputRow.appendChild(saveBtn);
     body.appendChild(nameDiv);
-    body.appendChild(input);
+    body.appendChild(inputRow);
 
     const badge = document.createElement("button");
     const label = pick.result === "hit" ? "Hit" : pick.result === "miss" ? "Miss" : "Pending";
@@ -302,6 +318,8 @@ document.getElementById("pwCancel").onclick = () => { pwModal.hidden = true; };
 
 document.getElementById("pwSubmit").onclick = submitPassword;
 pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submitPassword(); });
+
+document.getElementById("addWeekBtn").onclick = addWeek;
 
 function submitPassword() {
   if (pwInput.value === COMMISSIONER_PASSWORD) {
