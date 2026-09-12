@@ -297,6 +297,9 @@ body {
   padding: 20px;
   z-index: 50;
 }
+.modal-overlay[hidden] {
+  display: none;
+}
 
 .modal {
   background: #12211A;
