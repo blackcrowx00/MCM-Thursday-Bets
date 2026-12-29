@@ -170,7 +170,8 @@ async function savePick(weekId, fId) {
 
   const week = league.weeks.find((w) => w.id === weekId);
   if (!commissioner && week && isLocked(week)) {
-    d.state = "failed"; // updateRows says why
+    d.state = "failed";
+    d.error = "NOT saved. Tap Save to try again."; // updateRows shows the lock message instead while locked
     updateRows();
     return;
   }
