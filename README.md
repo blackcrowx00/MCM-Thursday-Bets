@@ -86,7 +86,9 @@ Test mode leaves your database open to anyone on the internet, not just your fri
    service cloud.firestore {
      match /databases/{database}/documents {
        match /parlayLeague/season2026 {
-         allow read, create, update: if true;
+         allow read, create: if true;
+         // Refuses any save that would drop weeks, e.g. from an old open tab.
+         allow update: if request.resource.data.weeks.size() >= resource.data.weeks.size();
        }
      }
    }

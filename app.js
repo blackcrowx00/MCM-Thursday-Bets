@@ -170,8 +170,7 @@ async function savePick(weekId, fId) {
 
   const week = league.weeks.find((w) => w.id === weekId);
   if (!commissioner && week && isLocked(week)) {
-    d.state = "failed";
-    d.error = "NOT saved. Picks locked at kickoff.";
+    d.state = "failed"; // updateRows says why
     updateRows();
     return;
   }
@@ -201,6 +200,7 @@ async function savePick(weekId, fId) {
   } catch (e) {
     d.state = "failed";
     d.error = "NOT saved. Tap Save to try again.";
+    settleDrafts();
     if (e && e.code === "permission-denied") showError(errorText(e));
   }
   render();
@@ -320,9 +320,9 @@ function parlayHit(week) {
 }
 
 function render() {
-  if (!league) return;
   if (!commissioner) catchUp = false;
   renderCommishBtn();
+  if (!league) return;
   renderStandings();
   renderWeekTabs();
   renderMatchup();
@@ -334,7 +334,8 @@ function renderCommishBtn() {
   const btn = document.getElementById("commishBtn");
   btn.textContent = commissioner ? "Commissioner mode" : "View mode";
   btn.classList.toggle("active", commissioner);
-  document.getElementById("commishTools").hidden = !commissioner;
+  document.getElementById("commishTools").hidden = !commissioner || !league;
+  if (!league) return;
   document.getElementById("addWeekBtn").hidden = catchUp || league.weeks.length >= TNF_SCHEDULE.length;
   document.getElementById("catchUpBtn").textContent = catchUp ? "Done catching up" : "Catch up";
 }
@@ -515,8 +516,8 @@ function updateRows() {
 
     let state = "", text = "";
     if (d) {
-      state = d.state;
-      text = d.state === "saving" ? "Saving…" : d.state === "failed" ? "✗ " + d.error : "Not saved yet. Tap Save.";
+      state = locked && d.state !== "saving" ? "failed" : d.state;
+      text = d.state === "saving" ? "Saving…" : locked ? "✗ NOT saved. Picks locked at kickoff." : d.state === "failed" ? "✗ " + d.error : "Not saved yet. Tap Save.";
     } else if (savedKeys.has(key)) {
       state = "saved";
       text = "✓ Saved";
