@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Thursday Night Ledger</title>
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
@@ -19,8 +19,7 @@
         <button id="commishBtn" class="commish-btn">View mode</button>
       </header>
 
-      <div id="errorBanner" class="error-banner" hidden>
-        Last change didn't save — check your connection and try again.
+      <div id="errorBanner" class="error-banner" role="alert" hidden>
       </div>
 
       <!-- Standings -->
@@ -34,11 +33,18 @@
       <!-- Week tabs -->
       <div class="week-tabs-row">
         <div id="weekTabs" class="week-tabs"></div>
-        <button id="addWeekBtn" class="add-week-btn" hidden>+ New week</button>
+      </div>
+
+      <!-- Commissioner tools -->
+      <div id="commishTools" class="commish-tools" hidden>
+        <button id="addWeekBtn" class="add-week-btn">+ New week</button>
+        <button id="catchUpBtn" class="add-week-btn">Catch up</button>
+        <button id="backupBtn" class="add-week-btn">Download backup</button>
       </div>
 
       <!-- Matchup banner -->
       <div id="matchupBanner" class="matchup-banner"></div>
+      <div id="parlayHit" class="parlay-hit" hidden>🎉 Whole parlay hit!</div>
 
       <!-- Current week slips -->
       <section class="panel">
@@ -71,7 +77,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
-  <script src="schedule.js"></script>
-  <script src="app.js"></script>
+  <script src="schedule.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

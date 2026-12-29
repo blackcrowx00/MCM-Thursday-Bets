@@ -73,7 +73,9 @@ That's the link to send your friends.
 
 ---
 
-## Part 3 — Lock down the database (recommended)
+## Part 3 — Lock down the database (required)
+
+**Don't skip this.** Test mode shuts itself off after 30 days, and then nothing loads or saves.
 
 Test mode leaves your database open to anyone on the internet, not just your friends. Since there's no login system here, the simplest reasonable fix is to only allow reads/writes to your specific document:
 
@@ -84,10 +86,9 @@ Test mode leaves your database open to anyone on the internet, not just your fri
    service cloud.firestore {
      match /databases/{database}/documents {
        match /parlayLeague/season2026 {
-         allow read, write: if true;
-       }
-       match /{document=**} {
-         allow read, write: if false;
+         allow read, create: if true;
+         // Refuses any save that would drop weeks, e.g. from an old open tab.
+         allow update: if request.resource.data.weeks.size() >= resource.data.weeks.size();
        }
      }
    }
@@ -105,8 +106,14 @@ Test mode leaves your database open to anyone on the internet, not just your fri
 - Click **View mode** (top right) and enter the password **`Ryan123`** to unlock **Commissioner mode**. In that mode you can:
   - Tap a result badge to cycle it **Pending → Hit → Miss**
   - Click **+ New week** to open the next Thursday's slate
+  - Click **Catch up** to add every missing week at once and fill in all picks and results on one page
+  - Click **Download backup** to save the whole season as a spreadsheet file
+  - Edit picks after kickoff (everyone else's picks lock at kickoff)
   - Click the pencil next to a name to rename someone
 - The matchup shown for each week is pulled from the hardcoded 2026 schedule in `schedule.js`. It auto-advances one game at a time as you add weeks, starting from Week 2 (Sept 17, Lions at Bills) since that's the season's first real Thursday Night Football game.
+- Each pick says **Saved** or **NOT saved** underneath. The site opens on the current week.
+- A 🔥 marks two or more hits in a row, and a 🎉 marks a week where everyone hit.
+- The kickoff lock is only on the page, like the password. It keeps honest friends honest.
 - Everyone's browser updates live — no refresh needed — since it's all reading from the same Firestore document.
 
 ## Changing the password later
@@ -121,4 +128,4 @@ git push
 
 ## Updating the schedule for future seasons
 
-Edit the `TNF_SCHEDULE` array in `schedule.js` with next season's dates and matchups, then push the change the same way.
+Edit the `TNF_SCHEDULE` array in `schedule.js` with next season's dates, kickoff times and matchups, then push the change the same way.
